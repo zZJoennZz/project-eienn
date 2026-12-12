@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Fortune (Hong Kong) Seafood Restaurant — Guest Feedback</title>
+  <title>Fortune (Hong Kong) Seafood Restaurant — Lunch Guest Feedback</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,18 +18,18 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF8F5',
+            cream: '#FAF7F2',
             paper: '#FFFFFF',
             crimson: {
-              DEFAULT: '#B91C1C',
-              dark: '#991B1B',
-              light: '#FEF2F2',
+              DEFAULT: '#A61C1C',
+              dark: '#851414',
+              light: '#FDF2F2',
             },
-            olivegold: {
-              DEFAULT: '#78681C',
-              medium: '#857322',
-              light: '#F7F4E8',
-              border: '#D6CCA0',
+            antiquegold: {
+              DEFAULT: '#B8860B',
+              dark: '#926A08',
+              light: '#FBF6E9',
+              border: '#E5D3A1',
             },
             charcoal: '#1F2937',
           },
@@ -44,16 +44,16 @@
   </script>
 
   <style>
-    /* Custom subtle animations and Chinese lattice pattern for authentic restaurant feel */
+    /* Custom subtle animations and lattice texture for authentic restaurant feel */
     body {
-      background-color: #FAF8F5;
+      background-color: #FAF7F2;
       color: #1F2937;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
 
     .bg-subtle-pattern {
-      background-image: radial-gradient(rgba(120, 104, 28, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(184, 134, 11, 0.09) 1px, transparent 1px);
       background-size: 18px 18px;
     }
 
@@ -85,6 +85,20 @@
 
     .animate-soft-pulse {
       animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Celebratory gold & crimson glow on reveal */
+    @keyframes celebrationGlow {
+      0%, 100% {
+        box-shadow: 0 12px 32px -6px rgba(166, 28, 28, 0.16), 0 0 0 2px rgba(184, 134, 11, 0.35);
+      }
+      50% {
+        box-shadow: 0 16px 40px -4px rgba(184, 134, 11, 0.28), 0 0 0 3px rgba(166, 28, 28, 0.25);
+      }
+    }
+
+    .reveal-glow {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards, celebrationGlow 3s ease-in-out infinite;
     }
 
     /* Floating celebration petals/sparkles */
@@ -124,36 +138,37 @@
 </head>
 <body class="min-h-screen bg-cream bg-subtle-pattern flex flex-col justify-between antialiased selection:bg-crimson selection:text-white">
 
-  <!-- Top Crimson Accent Bar -->
-  <div class="w-full h-1.5 bg-gradient-to-r from-crimson-dark via-crimson to-olivegold"></div>
+  <!-- Top Crimson & Antique Gold Accent Bar -->
+  <div class="w-full h-1.5 bg-gradient-to-r from-crimson-dark via-crimson to-antiquegold"></div>
 
   <!-- Main Mobile Container -->
   <main class="w-full max-w-md mx-auto px-4 pt-5 pb-8 flex-1 flex flex-col justify-center">
 
     <!-- Restaurant Authentic Header -->
-    <header id="restaurant-header" class="bg-paper rounded-2xl shadow-sm border border-olivegold-border/70 px-4 py-4 mb-4 transition-all duration-500">
+    <header id="restaurant-header" class="bg-paper rounded-2xl shadow-sm border border-antiquegold-border/80 px-4 py-4 mb-4 transition-all duration-500">
       <div class="flex items-center justify-center gap-3">
-        <!-- Recreated Circular Gold & Red Fish/Calligraphy Emblem -->
-        <div class="shrink-0 w-14 h-14 rounded-full border-2 border-olivegold flex items-center justify-center bg-cream shadow-inner p-1">
+        <!-- Circular Goldfish / Emblem SVG in Crimson & Warm Antique Gold -->
+        <div class="shrink-0 w-14 h-14 rounded-full border-2 border-antiquegold flex items-center justify-center bg-cream shadow-inner p-1">
           <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
-            <circle cx="32" cy="32" r="29" fill="none" stroke="#78681C" stroke-width="2" />
-            <!-- Stylized Twin Yin-Yang Koi / Fortune Stroke Motif in Crimson -->
-            <path d="M29 14 C19 15, 14 23, 15 33 C16 42, 22 48, 29 50 C26 43, 26 35, 29 31 C24 30, 22 25, 25 20 C27 17, 29 16, 29 14 Z" fill="#B91C1C" />
-            <path d="M35 50 C45 49, 50 41, 49 31 C48 22, 42 16, 35 14 C38 21, 38 29, 35 33 C40 34, 42 39, 39 44 C37 47, 35 48, 35 50 Z" fill="#B91C1C" />
-            <!-- Central Calligraphy Crossbar Accents -->
-            <path d="M21 28 L43 25 M20 37 L44 34" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round" />
-            <circle cx="23" cy="22" r="1.6" fill="#FAF8F5" />
-            <circle cx="41" cy="42" r="1.6" fill="#FAF8F5" />
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#B8860B" stroke-width="2.2" />
+            <circle cx="32" cy="32" r="25.5" fill="none" stroke="#B8860B" stroke-width="0.75" stroke-dasharray="2 2" />
+            <!-- Stylized Twin Yin-Yang Goldfish Motif in Deep Crimson -->
+            <path d="M29 13 C18 14, 13 22, 14 33 C15 43, 21 49, 29 51 C26 44, 26 35, 29 31 C23 30, 21 25, 24 19 C26 16, 29 15, 29 13 Z" fill="#A61C1C" />
+            <path d="M35 51 C46 50, 51 42, 50 31 C49 21, 43 15, 35 13 C38 20, 38 29, 35 33 C41 34, 43 39, 40 45 C38 48, 35 49, 35 51 Z" fill="#A61C1C" />
+            <!-- Gold Accent Fins & Crossbars -->
+            <path d="M20 27 L44 24 M19 37 L45 34" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="23" cy="21" r="1.7" fill="#FAF7F2" />
+            <circle cx="41" cy="43" r="1.7" fill="#FAF7F2" />
           </svg>
         </div>
 
         <!-- Restaurant Brand Typography -->
         <div class="text-left leading-tight">
           <div class="flex items-baseline gap-1.5 flex-wrap">
-            <span class="font-serif italic font-extrabold text-2xl tracking-tight text-olivegold">Fortune</span>
+            <span class="font-serif italic font-extrabold text-2xl tracking-tight text-antiquegold">Fortune</span>
             <span class="font-chinese font-bold text-xl text-crimson tracking-wider">馥苑</span>
           </div>
-          <p class="font-serif text-xs font-semibold text-olivegold-medium tracking-wide mt-0.5">
+          <p class="font-serif text-xs font-semibold text-antiquegold-dark tracking-wide mt-0.5">
             ( Hong Kong ) Seafood Restaurant
           </p>
           <p class="font-chinese font-bold text-sm text-crimson tracking-widest mt-0.5">
@@ -162,56 +177,56 @@
         </div>
       </div>
 
-      <!-- Branch Location Subtitle -->
-      <div class="mt-3 pt-2.5 border-t border-olivegold-border/40 text-center">
+      <!-- Branch Badge & Address -->
+      <div class="mt-3 pt-2.5 border-t border-antiquegold-border/50 text-center space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-antiquegold-light border border-antiquegold-border/70 text-[11px] font-semibold text-antiquegold-dark tracking-wide">
+          Baliwag Branch • Lunch Guest Feedback
+        </span>
         <p class="text-[11px] font-medium text-gray-500 tracking-wide">
-          The Greenery, #80 San Juan St., Rio Vista Subd., Sabang, Baliwag, Bulacan
+          The Greenery, #80 San Juan St., Rio Vista Subdivision, Sabang, Baliwag, Bulacan
         </p>
       </div>
     </header>
 
-    <!-- Promo Banner (Visible during Q1–Q4, gently transforms on Q5 & Reveal) -->
+    <!-- Intro Lunch Treat Banner (Visible during Q1–Q4, transforms on Q5 & Reveal) -->
     <section id="promo-banner" class="bg-crimson text-white rounded-2xl p-4 mb-4 shadow-sm relative overflow-hidden transition-all duration-500">
       <div class="relative z-10 flex items-start justify-between gap-3">
         <div>
-          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider mb-1.5">
-            <span>Complimentary Dessert Voucher</span>
+          <div class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+            <span>Complimentary Lunch Treat</span>
           </div>
-          <h1 class="font-serif text-lg font-bold leading-snug">
-            Guest Satisfaction Survey
-          </h1>
-          <p class="text-xs text-red-100 mt-1 leading-relaxed">
-            Answer 5 quick questions to claim a complimentary <strong class="text-white font-semibold">Buchi</strong> or <strong class="text-white font-semibold">Mango Sago</strong> on today’s visit!
+          <p class="text-xs sm:text-[13px] text-red-50 leading-relaxed">
+            <strong class="text-white font-semibold">Complimentary Lunch Treat</strong> — Complete our quick 5-question guest survey to claim a complimentary dessert or drink at your table.
           </p>
         </div>
         <div class="shrink-0 bg-white/10 border border-white/25 rounded-xl px-2.5 py-1.5 text-center">
-          <span class="block text-[9px] uppercase tracking-widest text-red-100">Voucher</span>
+          <span class="block text-[9px] uppercase tracking-widest text-red-100">Lunch Pass</span>
           <span class="font-mono text-xs font-bold tracking-wider text-white">#FH-8824</span>
         </div>
       </div>
     </section>
 
     <!-- Romantic Header Card (Hidden initially, softly appears on Q5) -->
-    <section id="romantic-banner" class="hidden bg-gradient-to-br from-olivegold-light via-white to-crimson-light border border-olivegold-border rounded-2xl p-4 mb-4 shadow-sm text-center transition-all duration-500">
+    <section id="romantic-banner" class="hidden bg-gradient-to-br from-antiquegold-light via-white to-crimson-light border border-antiquegold-border rounded-2xl p-4 mb-4 shadow-sm text-center transition-all duration-500">
       <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-crimson/10 text-crimson mb-1.5">
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </div>
-      <p class="font-serif italic text-base font-bold text-olivegold">
-        Eleven Years in the Making
+      <p class="font-serif italic text-base font-bold text-antiquegold-dark">
+        Built Over More Than a Decade
       </p>
       <p class="text-xs text-gray-600 mt-0.5">
-        One last question before your special treat...
+        One last question before your lunch treat...
       </p>
     </section>
 
     <!-- Main Interactive Survey Card -->
-    <section id="survey-card" class="bg-paper rounded-2xl shadow-md border border-olivegold-border/70 p-5 sm:p-6 transition-all duration-500">
+    <section id="survey-card" class="bg-paper rounded-2xl shadow-md border border-antiquegold-border/80 p-5 sm:p-6 transition-all duration-500">
       <!-- Progress Bar Header -->
       <div id="progress-wrapper" class="mb-5">
         <div class="flex items-center justify-between text-xs font-semibold mb-2">
-          <span id="step-label" class="text-olivegold uppercase tracking-wider">Step 1 of 5</span>
+          <span id="step-label" class="text-antiquegold-dark uppercase tracking-wider">Question 1 of 5</span>
           <span id="step-percent" class="text-gray-400 font-medium">20%</span>
         </div>
         <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
@@ -226,30 +241,43 @@
     </section>
 
     <!-- Final Reveal Card (Hidden until Q5 is answered) -->
-    <section id="reveal-card" class="hidden bg-paper rounded-3xl shadow-xl border-2 border-olivegold-border p-7 sm:p-8 text-center relative overflow-hidden">
-      <!-- Decorative Corner Accents -->
-      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-crimson-light border border-crimson/20 flex items-center justify-center text-crimson animate-soft-pulse">
+    <section id="reveal-card" class="hidden bg-paper rounded-3xl border-2 border-antiquegold-border p-7 sm:p-8 text-center relative overflow-hidden">
+      <!-- Completed 100% Progress Indicator -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-antiquegold-dark mb-1.5">
+          <span class="uppercase tracking-wider">Survey Completed</span>
+          <span>100%</span>
+        </div>
+        <div class="w-full h-2 bg-antiquegold-light rounded-full overflow-hidden">
+          <div class="h-full w-full bg-gradient-to-r from-crimson via-antiquegold to-crimson rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Pulsing Heart & Gold Emblem -->
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-crimson-light to-antiquegold-light border border-antiquegold-border flex items-center justify-center text-crimson animate-soft-pulse shadow-sm">
         <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </div>
 
-      <p class="text-xs font-bold uppercase tracking-widest text-olivegold mb-2">
-        Survey Complete • Voucher #FH-8824
-      </p>
-
       <h2 class="font-serif text-xl sm:text-2xl font-bold text-gray-800 leading-snug mb-4">
         Your complimentary surprise is ready.
       </h2>
 
-      <div class="my-5 py-5 px-4 rounded-2xl bg-gradient-to-b from-crimson-light to-olivegold-light/60 border border-crimson/20 shadow-inner">
+      <!-- Directional Cue Card -->
+      <div class="my-5 py-5 px-4 rounded-2xl bg-gradient-to-b from-crimson-light to-antiquegold-light/70 border border-antiquegold-border shadow-inner">
+        <div class="inline-flex items-center gap-1.5 text-antiquegold-dark text-xs font-bold uppercase tracking-widest mb-1.5 animate-soft-pulse">
+          <span>💛</span>
+          <span>Turn Around</span>
+          <span>❤️</span>
+        </div>
         <p class="font-serif text-3xl sm:text-4xl font-extrabold text-crimson tracking-tight leading-tight">
-          Look behind you. ❤️
+          Look behind you.
         </p>
       </div>
 
-      <p class="font-serif italic text-base text-olivegold font-semibold mt-3">
-        11 years and counting...
+      <p class="font-serif italic text-base text-antiquegold-dark font-semibold leading-relaxed mt-3">
+        Thank you for 11 wonderful years — your next chapter starts right now.
       </p>
     </section>
 
@@ -278,9 +306,8 @@
   <script>
     /**
      * Survey Questions Configuration
-     * Designed to start 100% authentic to Fortune Hong Kong Seafood Restaurant,
-     * introduce a subtle personal hint at Q4, build anticipation at Q5,
-     * and trigger the proposal reveal upon completion.
+     * Framed around a casual daytime lunch visit at Fortune (Hong Kong) Seafood Restaurant,
+     * transitioning naturally through Q4 ("Before the year ends...") and Q5 into the proposal cue.
      */
     const QUESTIONS = [
       {
@@ -288,7 +315,7 @@
         question: "How would you rate today's food?",
         subtitle: "Your feedback helps our kitchen team serve you better.",
         options: [
-          { label: "10/10 — Delicious", icon: "🥢" },
+          { label: "10/10", icon: "🥢" },
           { label: "Great", icon: "😋" },
           { label: "Good", icon: "👍" }
         ]
@@ -296,7 +323,7 @@
       {
         step: 2,
         question: "How was the service and atmosphere?",
-        subtitle: "Tell us about your dining experience at our Baliwag branch.",
+        subtitle: "Tell us about your lunch visit at our Baliwag branch.",
         options: [
           { label: "Amazing", icon: "✨" },
           { label: "Very good", icon: "😊" },
@@ -305,8 +332,8 @@
       },
       {
         step: 3,
-        question: "Would you recommend Fortune Seafood Restaurant to family and friends?",
-        subtitle: "We love hosting special gatherings and family celebrations.",
+        question: "Would you recommend Fortune Seafood to family and friends?",
+        subtitle: "We love welcoming guests and families for everyday meals.",
         options: [
           { label: "Definitely", icon: "🏮" },
           { label: "Yes", icon: "💯" },
@@ -315,19 +342,19 @@
       },
       {
         step: 4,
-        question: "How long have you been dining with your date today?",
-        subtitle: "Just a quick milestone check for our special guest voucher...",
+        question: "Before the year ends, what kind of moment are you hoping to have?",
+        subtitle: "A quick year-end question as we wrap up your lunch feedback...",
         isHint: true,
         options: [
-          { label: "1 year", icon: "🌱" },
-          { label: "5 years", icon: "🥂" },
-          { label: "11 years", icon: "💛" }
+          { label: "Good food & rest", icon: "🍵" },
+          { label: "More time with family", icon: "💛" },
+          { label: "A new chapter after 10+ years", icon: "✨" }
         ]
       },
       {
         step: 5,
         question: "Are you ready for the next chapter?",
-        subtitle: "One tap to unlock what's waiting for you right now.",
+        subtitle: "Tap below to reveal your complimentary surprise.",
         isBuildup: true,
         options: [
           { label: "Yes", icon: "❤️" },
@@ -363,29 +390,29 @@
 
         // Update progress UI
         const percent = Math.round(((index + 1) / QUESTIONS.length) * 100);
-        stepLabel.textContent = `Step ${item.step} of ${QUESTIONS.length}`;
+        stepLabel.textContent = `Question ${item.step} of ${QUESTIONS.length}`;
         stepPercent.textContent = `${percent}%`;
         progressBar.style.width = `${percent}%`;
 
-        // Subtle visual warmth shift on Q4 (The Hint)
+        // Subtle warm gold shift on Q4 (The Hint)
         if (item.isHint) {
-          surveyCard.classList.remove("border-olivegold-border/70");
-          surveyCard.classList.add("border-olivegold", "ring-2", "ring-olivegold/15");
+          surveyCard.classList.remove("border-antiquegold-border/80");
+          surveyCard.classList.add("border-antiquegold", "ring-2", "ring-antiquegold/15");
           progressBar.classList.remove("bg-crimson");
-          progressBar.classList.add("bg-olivegold");
-          stepLabel.innerHTML = `Step 4 of 5 <span class="ml-1 text-crimson">♥</span>`;
+          progressBar.classList.add("bg-antiquegold");
+          stepLabel.innerHTML = `Question 4 of 5 <span class="ml-1 text-crimson">♥</span>`;
         }
 
-        // Romantic shift on Q5 (The Build-up)
+        // Romantic crimson & gold shift on Q5 (The Build-up)
         if (item.isBuildup) {
           promoBanner.classList.add("hidden");
           romanticBanner.classList.remove("hidden");
           romanticBanner.classList.add("fade-slide-enter");
-          surveyCard.classList.remove("border-olivegold", "ring-olivegold/15");
+          surveyCard.classList.remove("border-antiquegold", "ring-antiquegold/15");
           surveyCard.classList.add("border-crimson/40", "ring-4", "ring-crimson/10");
-          progressBar.classList.remove("bg-olivegold");
+          progressBar.classList.remove("bg-antiquegold");
           progressBar.classList.add("bg-crimson");
-          stepLabel.innerHTML = `Final Step <span class="ml-1 text-crimson">♥</span>`;
+          stepLabel.innerHTML = `Question 5 of 5 <span class="ml-1 text-crimson">♥</span>`;
         }
 
         // Re-trigger entrance animation
@@ -393,19 +420,13 @@
         void questionContainer.offsetWidth; // Force reflow
         questionContainer.classList.add("fade-slide-enter");
 
-        // Build question HTML
-        const hintBadge = item.isHint
-          ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-olivegold-light text-olivegold text-xs font-semibold mb-2.5">
-               <span>✨ Special Table Check</span>
-             </div>`
-          : "";
-
+        // Build options HTML
         const optionsHtml = item.options
           .map((opt, optIdx) => {
             const isRomanticBtn = item.isBuildup;
             const btnStyle = isRomanticBtn
-              ? "bg-crimson-light/60 hover:bg-crimson hover:text-white border-crimson/30 text-charcoal"
-              : "bg-cream/80 hover:bg-olivegold-light border-gray-200 hover:border-olivegold text-charcoal";
+              ? "bg-crimson-light/70 hover:bg-crimson hover:text-white border-crimson/35 text-charcoal"
+              : "bg-cream/90 hover:bg-antiquegold-light border-gray-200 hover:border-antiquegold text-charcoal";
 
             return `
               <button
@@ -426,7 +447,6 @@
           .join("");
 
         questionContainer.innerHTML = `
-          ${hintBadge}
           <h2 class="font-serif text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
             ${item.question}
           </h2>
@@ -443,7 +463,7 @@
     }
 
     /**
-     * Handles user option tap and advances to next step or reveal
+     * Handles user option tap and advances to next step or final reveal
      */
     function handleSelectOption(questionIdx, optionIdx) {
       try {
@@ -470,25 +490,25 @@
       surveyCard.classList.add("hidden");
 
       revealCard.classList.remove("hidden");
-      revealCard.classList.add("fade-slide-enter");
+      revealCard.classList.add("reveal-glow");
 
       startCelebrationPetals();
     }
 
     /**
-     * Creates lightweight floating gold & crimson sparkles/hearts on reveal
+     * Creates tasteful floating gold & crimson sparkles/petals on reveal
      */
     function startCelebrationPetals() {
       if (petalInterval) clearInterval(petalInterval);
 
-      const symbols = ["❤️", "✨", "💛", "🌸"];
+      const symbols = ["✨", "💛", "❤️", "🌸"];
       const spawnPetal = () => {
         const el = document.createElement("span");
         el.className = "petal select-none";
         el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        el.style.left = `${Math.random() * 94 + 3}vw`;
-        el.style.fontSize = `${Math.random() * 12 + 12}px`;
-        const duration = Math.random() * 3 + 4;
+        el.style.left = `${Math.random() * 92 + 4}vw`;
+        el.style.fontSize = `${Math.random() * 11 + 12}px`;
+        const duration = Math.random() * 3 + 4.2;
         el.style.animationDuration = `${duration}s`;
 
         petalsContainer.appendChild(el);
@@ -501,11 +521,11 @@
       for (let i = 0; i < 8; i++) {
         setTimeout(spawnPetal, i * 180);
       }
-      petalInterval = setInterval(spawnPetal, 650);
+      petalInterval = setInterval(spawnPetal, 700);
     }
 
     /**
-     * Resets the survey cleanly so you can test the flow before dinner
+     * Resets the survey cleanly so you can test the flow before lunch
      */
     function resetSurvey() {
       currentStepIndex = 0;
@@ -517,22 +537,24 @@
       }
       petalsContainer.innerHTML = "";
 
-      // Restore initial restaurant promo state
+      // Restore initial lunch promo state
       promoBanner.classList.remove("hidden");
       romanticBanner.classList.add("hidden");
       revealCard.classList.add("hidden");
+      revealCard.classList.remove("reveal-glow");
+
       surveyCard.classList.remove(
         "hidden",
-        "border-olivegold",
+        "border-antiquegold",
         "ring-2",
-        "ring-olivegold/15",
+        "ring-antiquegold/15",
         "border-crimson/40",
         "ring-4",
         "ring-crimson/10"
       );
-      surveyCard.classList.add("border-olivegold-border/70");
+      surveyCard.classList.add("border-antiquegold-border/80");
 
-      progressBar.classList.remove("bg-olivegold");
+      progressBar.classList.remove("bg-antiquegold");
       progressBar.classList.add("bg-crimson");
 
       renderQuestion(0);
